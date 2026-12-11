@@ -32,7 +32,7 @@ def costs(rows, prices):
                 counts.append(int(row[field]))
         model = row["model_requested"]
         price = prices[row["provider"], model]
-        if row["nature"] == "withdrawal":
+        if row["http_status"] in {"401", "404", "429"} and not row["tokens_completion"]:
             known_costs.append(Decimal(0))
         elif price["status"] != "not_documented" and all(row[field] != "" for field in counters):
             rates = (Decimal(price[key]) for key in ("input_usd_per_million", "output_usd_per_million"))
@@ -86,10 +86,30 @@ def summarize(name, panels, cells, reference, prices, withdrawn=False, fallbacks
             outcomes["correct" if winner == reference[case] else "incorrect"] += 1
     result = dict(configuration=name, questions_submitted=len(panels), calls=len(rows),
                   attempts=len(rows), retries=len(rows) - members,
-                  access_failures=sum(int(r["http_status"]) >= 400 for r in rows),
+                  access_failures=sum(not r["http_status"] or int(r["http_status"]) >= 400 for r in rows),
                   known_usage_attempts=sum(r["tokens_prompt"] != "" and r["tokens_completion"] != "" for r in rows))
     result.update({k: outcomes[k] for k in ("correct", "abstentions", "incorrect")})
     result.update(costs(rows, prices))
+    routes = sorted({(r["provider"], r["model_requested"]) for r in rows})
+    tariffs = [prices[key] for key in routes]
+    measured = result["known_usage_attempts"]
+    priced = sum(bool(r["tokens_prompt"] and r["tokens_completion"]) and
+                 prices[r["provider"], r["model_requested"]]["status"] != "not_documented" for r in rows)
+    replay = sum(r["nature"] == "replay" for r in rows)
+    result.update(panel=" | ".join(model for _, model in routes),
+                  threshold={"quorum_2of3": "2/3", "quorum_day": "2/3", "quorum_3of5": "3/5"}.get(name, "1/1"),
+                  nature="replay" if replay == len(rows) else "real + replay" if replay else "real",
+                  costed_attempts=priced, coverage=f"{priced}/{measured}" if measured else NA,
+                  input_tokens=result["tokens_prompt_known_subtotal"], output_tokens=result["tokens_completion_known_subtotal"],
+                  known_subtotal_usd_ex_tax=result["api_known_subtotal_usd"] if priced else 0,
+                  actual_spend_usd_ex_tax=result["real_spend_usd_ex_tax"],
+                  actual_spend_evidence="cost_native; Groq Free 2026-10-21: td2/C-routing/regle-routage.md",
+                  price_date=" | ".join(p["price_date"] for p in tariffs),
+                  rates_usd_per_million=" | ".join(p["input_usd_per_million"]+"/"+p["output_usd_per_million"] for p in tariffs),
+                  trace_file=" | ".join(path for present,path in [(replay<len(rows),"td1/traces-td1.csv"),(replay>0,"td3/traces-day-model.csv")] if present),
+                  limitations="20 questions; " + ("simulated withdrawal; " if withdrawn else "") +
+                              ("unpriced model" if priced < measured else "dated prices"))
+    result["price_source"] = " | ".join(p["price_source"] for p in tariffs)
     total = result["api_equivalent_usd_ex_tax"]
     result["api_equivalent_per_question_usd_ex_tax"] = total / len(panels) if total != NA else NA
     return result
@@ -112,7 +132,7 @@ def main():
         cells[row["case_id"], day_model].append(row)
     prices = {(r["provider"], r["model_id"]): r for r in read_csv(TD3 / "day-prices.csv")}
     configs = {model: (model,) for model in (SMALL, LARGE, COHERE, QWEN, DOTS, day_model)}
-    configs.update(quorum_2of3=(LARGE, COHERE, QWEN), quorum_3of5=MODELS)
+    configs.update(quorum_2of3=(LARGE, COHERE, QWEN), quorum_day=(LARGE, SMALL, day_model), quorum_3of5=MODELS)
     routing = {q["id"]: (SMALL if q["type"] in {"period", "product list"} else LARGE,)
                for q in questions}
     fallbacks = {q["id"]: SMALL if "+" in q["type"] else QWEN for q in questions}
@@ -121,6 +141,8 @@ def main():
         table = [summarize(name, {q["id"]: panel for q in questions}, cells, reference, prices, withdrawn)
                  for name, panel in configs.items()]
         table.append(summarize("routing_dashboard", routing, cells, reference, prices, withdrawn, fallbacks))
+        order = [SMALL, LARGE, day_model, "quorum_2of3", "quorum_day", "routing_dashboard", COHERE, QWEN, DOTS, "quorum_3of5"]
+        table.sort(key=lambda row: order.index(row["configuration"]))
         with path.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=table[0])
             writer.writeheader()

@@ -1,6 +1,6 @@
 # TD 3 - Quantifying and deciding
 
-Session of 11/12/2026, pack `2026-12-10-students-6`. The TD 3 puts a cost on each configuration and chooses the one that a named use case justifies, from the TD 1 and TD 2 traces, the prices of the day and the traces of the day model. No new network call.
+Session of 11/12/2026, pack `2026-12-11-students-7`. The TD 3 puts a cost on each configuration and chooses the one that a named use case justifies, from the TD 1 and TD 2 traces, the prices of the day and the traces of the day model. No new network call.
 
 The session report is in [reports/td3.md](../reports/td3.md).
 
@@ -38,4 +38,4 @@ cost = (input tokens x input price + output tokens x output price) / 1,000,000
      = (638 x 0.33 + 101 x 0.71) / 1,000,000 = 0.00028225 USD HT
 ```
 
-Le compte Groq Free utilisé pour cet appel donne une dépense réelle de 0 USD. Le tableau initial couvre neuf configurations, dont le replay du modèle Ling. Le second tableau applique le retrait simulé du 120B aux mêmes vingt questions. [Méthode et résultats du binôme A](A-costs/README.md)
+Le compte Groq Free utilisé pour cet appel donne une dépense réelle de 0 USD. Le tableau initial couvre dix configurations, dont le replay du modèle Ling. Le second tableau applique le retrait simulé du 120B aux mêmes vingt questions. [Méthode et résultats du binôme A](A-costs/README.md)

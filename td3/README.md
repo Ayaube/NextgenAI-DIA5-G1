@@ -16,7 +16,7 @@ The repository uses one folder per pair. This table maps the files required by t
 | `td3/analysis.md` | [C-analysis/analysis.md](C-analysis/analysis.md) | C |
 | `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` | `A-costs/review-A.md`, `B-decision/review-B.md`, `C-analysis/review-C.md` | reviewing pair |
 | `td3/modified-case.md` and its table (Step 5) | [Analyse du retrait](modified-case.md) et [tableau recalculé](modified-case-table.csv) | A, B |
-| `td3/slide3-sources.md` (Step 6) | `C-analysis/slide3-sources.md` *(to do after 15:30)* | C |
+| `td3/slide3-sources.md` (Step 6) | [C-analysis/slide3-sources.md](C-analysis/slide3-sources.md), figures recomputed by [C-analysis/slide3_figures.py](C-analysis/slide3_figures.py) | C |
 
 ## Commands, from the root of the repository
 
@@ -27,6 +27,10 @@ python td3/A-costs/configuration_costs.py
 # Analysis: tipping point, Wilson interval, decision re-read at the upper bound (Pair C)
 python td3/C-analysis/analysis.py
 python td3/C-analysis/analysis.py --selftest
+python td3/C-analysis/analysis.py --table td3/modified-case-table.csv
+
+# Every figure of slide 3, recomputed from the raw traces, references and prices (Step 6)
+python td3/C-analysis/slide3_figures.py
 ```
 
 ## Calculation of one call, done by hand

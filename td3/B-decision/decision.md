@@ -81,7 +81,7 @@ Same use case, same E and A. Every call to gpt-oss-120b becomes a refused attemp
 | 5. day quorum 2 of 3 | 17 / 0 / 3 | 60 (20) | N/A | N/A, at least 0.3002 USD | 20b and day model must both agree: C02, C18, C19 become abstentions |
 | 6. TD2 routing rule | 20 / 0 / 0 | 30 (10) | 0.00040669 USD | 0.0004 USD | 10 questions refused then sent to the fallback model, all right |
 
-**Decision in the modified case:** keep configuration 5 with the same check. It stays without wrong figures (0 of 20) and the 3 abstentions are handled by a person. The withdrawal costs it 3/20 x 2 = **0.30 USD per question** in abstentions, while its known call cost drops from 0.0006 to 0.0003 USD per question (the 120b calls are refused for free). Routing (configuration 6) keeps 20 of 20 at 0.0004 USD per question, but each figure still rests on a single model, so it is not admissible alone for a customer figure. A better panel would replace the withdrawn member by qwen3.8-27b (4/4 on F2), which is a new configuration and is not measured here.
+**Decision in the modified case:** keep configuration 5 with the same check. It stays without wrong figures (0 of 20) and the 3 abstentions are handled by a person. The withdrawal costs it 3/20 x 2 = **0.30 USD per question** in abstentions, while its known call cost drops from 0.0006068125 to 0.000209539 USD per question (the 120b calls are refused for free; see `td3/modified-case.md`, section 3). Routing (configuration 6) keeps 20 of 20 at 0.0004 USD per question, but each figure still rests on a single model, so it is not admissible alone for a customer figure. A better panel would replace the withdrawn member by qwen3.8-27b (4/4 on F2), which is a new configuration and is not measured here.
 
 ## 7. Limits
 

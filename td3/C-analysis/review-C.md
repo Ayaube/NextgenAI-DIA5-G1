@@ -30,5 +30,5 @@
 
 ## What was fixed
 
-- Point 3 sent to Pair C.
+- Point 3 sent to Pair C, **fixed by Pair C**: `td3/C-analysis/analysis.md`, section 1.2, "Each side" now uses the suggested wording (true error rate of the routing rule below p\*, p\* as the gap between the two rates).
 - Nothing else to fix.

@@ -61,7 +61,7 @@ p* = (0.0006068125 - 0.0003250325) / 200 = 1.409e-6, one wrong answer every 709,
 
 The calls of `quorum_day` use its **known subtotal** (40 priced calls out of 60; the 20 calls of the day model have no price), which is a lower bound of their cost: **p\* is therefore a lower bound too.**
 
-**Each side:** if the routing rule is wrong less than about once every 710,000 questions *more often than the quorum*, the routing rule is cheaper; above, the quorum is cheaper. Twenty questions cannot show a rate that low (section 2: the upper bound of 0 of 20 is 16.1 %). For our use case, the quorum is the configuration that the figures support.
+**Each side:** if the true error rate of the routing rule is below p\* (about one error every 710,000 questions), the routing rule is cheaper; above, the quorum is cheaper. This takes the quorum's own rate at its observed 0 of 20, which is not proven either: p\* is in fact the gap between the two rates (wording fixed after `td3/C-analysis/review-C.md`, point 3). Twenty questions cannot show a rate that low (section 2: the upper bound of 0 of 20 is 16.1 %). For our use case, the quorum is the configuration that the figures support.
 
 ## 2. The uncertainty (C3.2 a and b)
 

@@ -1,6 +1,6 @@
 # TD 3 - Step 3 (Pair C): tipping point, uncertainty and limits
 
-Pair C: *names*. Data of the day received on 11/12/2026 (`td3/day-prices.csv`, prices of 2026-12-02; `td3/traces-day-model.csv`, day model `inclusionai/ling-3.0-flash-sante:free`, replay). Every figure below is printed by one command, from the root of the repository:
+Pair C: *Aurélien ROCHE Jérémie LEROY-DUBIEF*. Data of the day received on 11/12/2026 (`td3/day-prices.csv`, prices of 2026-12-02; `td3/traces-day-model.csv`, day model `inclusionai/ling-3.0-flash-sante:free`, replay). Every figure below is printed by one command, from the root of the repository:
 
 ```powershell
 python td3/C-analysis/analysis.py                                         # first table: td3/A-costs/configuration-table.csv

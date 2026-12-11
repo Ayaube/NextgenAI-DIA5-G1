@@ -10,12 +10,12 @@ The repository uses one folder per pair. This table maps the files required by t
 
 | Required by the assignment | Location | Pair |
 |---|---|---|
-| `td3/day-prices.csv`, `td3/traces-day-model.csv` (and its `.jsonl` copy), `td3/modified-case-en.md` | `td3/` *(to copy as received at 13:30)* | all |
+| `td3/day-prices.csv`, `td3/traces-day-model.csv` (and its `.jsonl` copy), `td3/modified-case-en.md` | `td3/` | all |
 | the configuration table and the file that computes it | [A-costs/](A-costs/) | A |
 | `td3/decision.md` and the three slides | [B-decision/](B-decision/) | B |
 | `td3/analysis.md` | [C-analysis/analysis.md](C-analysis/analysis.md) | C |
 | `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` | `A-costs/review-A.md`, `B-decision/review-B.md`, `C-analysis/review-C.md` | reviewing pair |
-| `td3/modified-case.md` and its table (Step 5) | *to do after 15:30* | A, B |
+| `td3/modified-case.md` and its table (Step 5) | [Analyse du retrait](modified-case.md) et [tableau recalculé](modified-case-table.csv) | A, B |
 | `td3/slide3-sources.md` (Step 6) | `C-analysis/slide3-sources.md` *(to do after 15:30)* | C |
 
 ## Commands, from the root of the repository
@@ -31,11 +31,11 @@ python td3/C-analysis/analysis.py --selftest
 
 ## Calculation of one call, done by hand
 
-Pour C01 (chiffre d’affaires HT des commandes du 1er mars inclus au 1er juin exclu), la trace Groq de GPT-OSS 120B du 21 octobre à 13:45:15 UTC indique 638 tokens d’entrée et 101 de sortie. Les 19 tokens de raisonnement sont inclus dans la sortie. Le barème Groq Developer du 5 octobre 2026 donne 0,15 USD HT par million de tokens en entrée et 0,60 en sortie. [Trace C01](../td1/trace_A.csv) · [Barème daté du kit](../td1/methode-cout-en.md)
+Pour C01 (chiffre d’affaires HT des commandes du 1er mars inclus au 1er juin exclu), la trace Groq de GPT-OSS 120B du 21 octobre à 13:45:15 UTC indique 638 tokens d’entrée et 101 de sortie. Les 19 tokens de raisonnement sont inclus dans la sortie. Le barème Groq Developer du 2 décembre 2026 donne 0,33 USD HT par million de tokens en entrée et 0,71 en sortie. [Trace C01](../td1/trace_A.csv) · [Tarifs distribués le 11 décembre](day-prices.csv)
 
 ```
 cost = (input tokens x input price + output tokens x output price) / 1,000,000
-     = (638 x 0.15 + 101 x 0.60) / 1,000,000 = 0.00015630 USD HT
+     = (638 x 0.33 + 101 x 0.71) / 1,000,000 = 0.00028225 USD HT
 ```
 
-Le compte Groq Free utilisé pour cet appel donne une dépense réelle de 0 USD. Le fichier des prix du 11 décembre et les traces du modèle du jour manquent au dépôt. Le tableau utilise donc le barème historique pour huit configurations. [Méthode et résultats du binôme A](A-costs/README.md)
+Le compte Groq Free utilisé pour cet appel donne une dépense réelle de 0 USD. Le tableau initial couvre neuf configurations, dont le replay du modèle Ling. Le second tableau applique le retrait simulé du 120B aux mêmes vingt questions. [Méthode et résultats du binôme A](A-costs/README.md)

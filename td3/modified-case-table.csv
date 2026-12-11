@@ -1,0 +1,10 @@
+configuration,questions_submitted,calls,attempts,retries,access_failures,known_usage_attempts,correct,abstentions,incorrect,tokens_prompt,tokens_prompt_known_subtotal,tokens_completion,tokens_completion_known_subtotal,api_equivalent_usd_ex_tax,api_known_calls,api_known_subtotal_usd,real_spend_usd_ex_tax,real_spend_known_calls,price_source,api_equivalent_per_question_usd_ex_tax
+openai/gpt-oss-20b,20,20,20,0,0,20,19,0,1,12814,12814,5590,5590,0.00419078,20,0.00419078,0,20,td3/day-prices.csv,0.000209539
+openai/gpt-oss-120b,20,20,20,0,20,0,0,20,0,N/A,0,N/A,0,0,20,0,0,20,td3/day-prices.csv,0
+cohere/north-mini-code:free,20,20,20,0,0,20,14,1,5,11194,11194,2801,2801,N/A,0,N/A,0,20,td3/day-prices.csv,N/A
+qwen/qwen3.8-27b,20,25,25,5,7,18,15,2,3,N/A,11332,N/A,2376,N/A,18,0.0185696,0,25,td3/day-prices.csv,N/A
+dots-studio/dots-3-note-preview:free,20,20,20,0,0,20,14,1,5,11858,11858,3623,3623,N/A,0,N/A,0,20,td3/day-prices.csv,N/A
+inclusionai/ling-3.0-flash-sante:free,20,20,20,0,0,20,18,0,2,12958,12958,2527,2527,N/A,0,N/A,0,20,td3/day-prices.csv,N/A
+quorum_2of3,20,65,65,5,27,38,10,10,0,N/A,22526,N/A,5177,N/A,38,0.0185696,0,65,td3/day-prices.csv,N/A
+quorum_3of5,20,105,105,5,27,78,13,7,0,N/A,47198,N/A,14390,N/A,58,0.02276038,0,105,td3/day-prices.csv,N/A
+routing_dashboard,20,30,30,0,10,20,20,0,0,N/A,12725,N/A,4103,0.00813384,30,0.00813384,0,30,td3/day-prices.csv,0.000406692

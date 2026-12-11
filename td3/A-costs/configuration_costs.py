@@ -1,4 +1,4 @@
-"""Reconstitue les configurations du TD 3 sur les traces et le barème du kit."""
+"""Calcule les deux tableaux du TD 3 avec les prix distribués en séance."""
 import csv
 import json
 from collections import Counter, defaultdict
@@ -14,8 +14,7 @@ QWEN = "qwen/qwen3.8-27b"
 COHERE = "cohere/north-mini-code:free"
 DOTS = "dots-studio/dots-3-note-preview:free"
 MODELS = (LARGE, SMALL, COHERE, QWEN, DOTS)
-# Groq Developer, USD HT par million, méthode du kit consultée le 05/10/2026.
-PRICES = {LARGE: ("0.15", "0.60"), SMALL: ("0.075", "0.30"), QWEN: ("0.80", "4.00")}
+TD3 = HERE.parent
 NA = "N/A"
 
 
@@ -24,7 +23,7 @@ def read_csv(path):
         return list(csv.DictReader(stream))
 
 
-def costs(rows):
+def costs(rows, prices):
     known_costs, spend = [], []
     counters = {field: [] for field in ("tokens_prompt", "tokens_completion")}
     for row in rows:
@@ -32,12 +31,15 @@ def costs(rows):
             if row[field] != "":
                 counts.append(int(row[field]))
         model = row["model_requested"]
-        if model in PRICES and all(row[field] != "" for field in counters):
-            rates = map(Decimal, PRICES[model])
+        price = prices[row["provider"], model]
+        if row["nature"] == "withdrawal":
+            known_costs.append(Decimal(0))
+        elif price["status"] != "not_documented" and all(row[field] != "" for field in counters):
+            rates = (Decimal(price[key]) for key in ("input_usd_per_million", "output_usd_per_million"))
             known_costs.append(sum(int(row[f]) * p for f, p in zip(counters, rates)) / 10**6)
         if row["cost_native"] != "":
             spend.append(Decimal(row["cost_native"]))
-        elif row["provider"] == "groq" and model in PRICES and row["date_utc"].startswith("2026-10-21"):
+        elif row["provider"] == "groq" and row["date_utc"].startswith("2026-10-21"):
             # Plan Groq Free documenté pour cette campagne dans la règle du TD 2.
             spend.append(Decimal(0))
     result = {}
@@ -50,12 +52,12 @@ def costs(rows):
         api_known_calls=len(known_costs), api_known_subtotal_usd=subtotal if known_costs else NA,
         real_spend_usd_ex_tax=sum(spend) if len(spend) == len(rows) else NA,
         real_spend_known_calls=len(spend),
-        price_source="td1/methode-cout-en.md (Groq 2026-10-05, OpenRouter 2026-10-14)",
+        price_source="td3/day-prices.csv",
     )
     return result
 
 
-def summarize(name, panels, cells, reference):
+def summarize(name, panels, cells, reference, prices, withdrawn=False, fallbacks=None):
     rows = []
     outcomes = Counter()
     members = 0
@@ -63,6 +65,13 @@ def summarize(name, panels, cells, reference):
         votes = Counter()
         members += len(panel)
         for model in panel:
+            if withdrawn and model == LARGE:
+                rows.append(dict(model_requested=LARGE, provider="groq", nature="withdrawal",
+                                 http_status="404", tokens_prompt="", tokens_completion="", cost_native="0"))
+                if fallbacks is None:
+                    continue
+                model = fallbacks[case]
+                members += 1
             attempts = cells[case, model]
             if not attempts:
                 raise ValueError(f"Trace manquante pour {case}, {model}")
@@ -76,9 +85,11 @@ def summarize(name, panels, cells, reference):
         else:
             outcomes["correct" if winner == reference[case] else "incorrect"] += 1
     result = dict(configuration=name, questions_submitted=len(panels), calls=len(rows),
-                  retries=len(rows) - members)
+                  attempts=len(rows), retries=len(rows) - members,
+                  access_failures=sum(int(r["http_status"]) >= 400 for r in rows),
+                  known_usage_attempts=sum(r["tokens_prompt"] != "" and r["tokens_completion"] != "" for r in rows))
     result.update({k: outcomes[k] for k in ("correct", "abstentions", "incorrect")})
-    result.update(costs(rows))
+    result.update(costs(rows, prices))
     total = result["api_equivalent_usd_ex_tax"]
     result["api_equivalent_per_question_usd_ex_tax"] = total / len(panels) if total != NA else NA
     return result
@@ -91,17 +102,29 @@ def main():
     for row in read_csv(TD1 / "traces-td1.csv"):
         if row["nature"] == "real":
             cells[row["case_id"], row["model_requested"]].append(row)
-    configs = {model: (model,) for model in MODELS}
+    day_rows = read_csv(TD3 / "traces-day-model.csv")
+    day_model, = {r["model_requested"] for r in day_rows}
+    if len(day_rows) != len(reference) or {r["case_id"] for r in day_rows} != reference.keys():
+        raise ValueError("Le replay doit couvrir une fois chacune des questions de référence.")
+    for row in day_rows:
+        if row["nature"] != "replay" or int(row["reference"]) != reference[row["case_id"]]:
+            raise ValueError(f"Replay incohérent pour {row['case_id']}")
+        cells[row["case_id"], day_model].append(row)
+    prices = {(r["provider"], r["model_id"]): r for r in read_csv(TD3 / "day-prices.csv")}
+    configs = {model: (model,) for model in (SMALL, LARGE, COHERE, QWEN, DOTS, day_model)}
     configs.update(quorum_2of3=(LARGE, COHERE, QWEN), quorum_3of5=MODELS)
-    table = [summarize(name, {q["id"]: panel for q in questions}, cells, reference)
-             for name, panel in configs.items()]
     routing = {q["id"]: (SMALL if q["type"] in {"period", "product list"} else LARGE,)
                for q in questions}
-    table.append(summarize("routing_dashboard", routing, cells, reference))
-    with (HERE / "configuration-table.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=table[0])
-        writer.writeheader()
-        writer.writerows(table)
+    fallbacks = {q["id"]: SMALL if "+" in q["type"] else QWEN for q in questions}
+    for withdrawn, path in [(False, HERE / "configuration-table.csv"),
+                            (True, TD3 / "modified-case-table.csv")]:
+        table = [summarize(name, {q["id"]: panel for q in questions}, cells, reference, prices, withdrawn)
+                 for name, panel in configs.items()]
+        table.append(summarize("routing_dashboard", routing, cells, reference, prices, withdrawn, fallbacks))
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=table[0])
+            writer.writeheader()
+            writer.writerows(table)
 
 
 if __name__ == "__main__":

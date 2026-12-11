@@ -1,0 +1,12 @@
+{
+  "use_case": null,
+  "use_case_note": "Named with Pair B, e.g. 'figure shown to the customer'.",
+  "error_cost_usd": null,
+  "error_cost_origin": "Where the figure comes from (business assumption, written in td3/decision.md).",
+  "abstention_cost_usd": null,
+  "abstention_cost_origin": "Where the figure comes from (e.g. minutes of a person answering by hand x hourly cost).",
+  "config_x": null,
+  "config_y": null,
+  "decision_config": null,
+  "other_configs": []
+}

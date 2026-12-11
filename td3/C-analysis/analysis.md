@@ -3,20 +3,20 @@
 Pair C: *names*. Data of the day received at 13:30 on 11/12/2026 (`td3/day-prices.csv`, `td3/traces-day-model.csv`). All figures below come from the configuration table of Pair A and B and are printed by one command, from the root of the repository:
 
 ```powershell
-python td3/analysis.py            # reads td3/configuration-table.csv and td3/analysis-params.json
-python td3/analysis.py --selftest # checks the formulas against the assignment and Lecture 3
+python td3/C-analysis/analysis.py            # reads td3/A-costs/configuration-table.csv and td3/C-analysis/analysis-params.json
+python td3/C-analysis/analysis.py --selftest # checks the formulas against the assignment and Lecture 3
 ```
 
-> Fill-in rule: every figure in this file is copied from the output of `python td3/analysis.py`. A figure with no trace line and no calculation does not count, and an inaccurate statement sets the element to zero.
+> Fill-in rule: every figure in this file is copied from the output of `python td3/C-analysis/analysis.py`. A figure with no trace line and no calculation does not count, and an inaccurate statement sets the element to zero.
 
 ## 0. Inputs
 
 | Input | Value | Origin |
 |---|---|---|
-| Use case | *e.g. figure shown to the customer* | `td3/decision.md` (Pair B) |
+| Use case | *e.g. figure shown to the customer* | `td3/B-decision/decision.md` (Pair B) |
 | Cost of an error, E | *… USD* | *where it comes from* |
 | Cost of an abstention, A | *… USD* | *where it comes from* |
-| Configuration table | `td3/configuration-table.csv` | Pair A (costs), Pair B (outcomes) |
+| Configuration table | `td3/A-costs/configuration-table.csv` | Pair A (costs), Pair B (outcomes) |
 | Prices | `td3/day-prices.csv`, dated *…* | data of the day |
 
 Formula used throughout (TD 3, Step 2):
@@ -73,4 +73,4 @@ What our work does not cover:
 
 ## 4. Figures used on the third slide
 
-Each figure of this file that appears on slide 3 is listed in `td3/slide3-sources.md`, with the command that prints it (`python td3/analysis.py`) and the lines of the configuration table that it uses.
+Each figure of this file that appears on slide 3 is listed in `td3/C-analysis/slide3-sources.md`, with the command that prints it (`python td3/C-analysis/analysis.py`) and the lines of the configuration table that it uses.

@@ -2,13 +2,14 @@
 """TD 3, Pair C: tipping point, uncertainty and decision re-read at the upper bound.
 
 Reads the configuration table of Pair A/B (one line per configuration) and the
-use-case parameters of td3/analysis-params.json, then prints every figure of
-td3/analysis.md with its formula. No network call, standard library only.
+use-case parameters of td3/C-analysis/analysis-params.json, then prints every
+figure of td3/C-analysis/analysis.md with its formula. No network call,
+standard library only.
 
 Usage, from the root of the repository:
-    python td3/analysis.py                                   # default table and params
-    python td3/analysis.py --table td3/configuration-table.csv --params td3/analysis-params.json
-    python td3/analysis.py --selftest                        # checks against Lecture 3 and the TD 3 table
+    python td3/C-analysis/analysis.py              # default table and params
+    python td3/C-analysis/analysis.py --table td3/A-costs/configuration-table.csv --params td3/C-analysis/analysis-params.json
+    python td3/C-analysis/analysis.py --selftest   # checks against Lecture 3 and the TD 3 table
 
 Formulas (TD 3 assignment, Step 2 and Step 3; Lecture 3, slides 30 to 35):
     total cost per question = calls per question + (wrong / n) x E + (no answer / n) x A
@@ -22,7 +23,7 @@ import math
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 Z = 1.96
 NA = "N/A"
 
@@ -74,6 +75,9 @@ def number(text):
 
 
 def load_table(path: Path) -> dict:
+    if not path.exists():
+        raise SystemExit(f"Configuration table not found: {path}\n"
+                         "Pair A writes it; pass another path with --table.")
     with open(path, newline="", encoding="utf-8-sig") as stream:
         rows = list(csv.DictReader(stream))
     table = {}
@@ -214,8 +218,8 @@ def selftest() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--table", type=Path, default=ROOT / "td3" / "configuration-table.csv")
-    parser.add_argument("--params", type=Path, default=ROOT / "td3" / "analysis-params.json")
+    parser.add_argument("--table", type=Path, default=ROOT / "td3" / "A-costs" / "configuration-table.csv")
+    parser.add_argument("--params", type=Path, default=ROOT / "td3" / "C-analysis" / "analysis-params.json")
     parser.add_argument("--selftest", action="store_true")
     args = parser.parse_args()
     if args.selftest:

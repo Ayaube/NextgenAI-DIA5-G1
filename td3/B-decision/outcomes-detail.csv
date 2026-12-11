@@ -1,0 +1,141 @@
+configuration,case_id,value,reference,outcome
+1. gpt-oss-20b alone,C01,792800,792800,right
+1. gpt-oss-20b alone,C02,0,590320,wrong
+1. gpt-oss-20b alone,C03,936350,936350,right
+1. gpt-oss-20b alone,C04,2826250,2826250,right
+1. gpt-oss-20b alone,C05,38480,38480,right
+1. gpt-oss-20b alone,C06,0,0,right
+1. gpt-oss-20b alone,C07,13970,13970,right
+1. gpt-oss-20b alone,C08,605580,605580,right
+1. gpt-oss-20b alone,C09,487980,487980,right
+1. gpt-oss-20b alone,C10,558980,558980,right
+1. gpt-oss-20b alone,C11,446690,446690,right
+1. gpt-oss-20b alone,C12,1666490,1666490,right
+1. gpt-oss-20b alone,C13,107740,107740,right
+1. gpt-oss-20b alone,C14,0,0,right
+1. gpt-oss-20b alone,C15,168680,168680,right
+1. gpt-oss-20b alone,C16,376740,376740,right
+1. gpt-oss-20b alone,C17,258180,258180,right
+1. gpt-oss-20b alone,C18,62480,62480,right
+1. gpt-oss-20b alone,C19,1990,1990,right
+1. gpt-oss-20b alone,C20,1106090,1106090,right
+2. gpt-oss-120b alone,C01,792800,792800,right
+2. gpt-oss-120b alone,C02,590320,590320,right
+2. gpt-oss-120b alone,C03,936350,936350,right
+2. gpt-oss-120b alone,C04,2826250,2826250,right
+2. gpt-oss-120b alone,C05,38480,38480,right
+2. gpt-oss-120b alone,C06,0,0,right
+2. gpt-oss-120b alone,C07,13970,13970,right
+2. gpt-oss-120b alone,C08,605580,605580,right
+2. gpt-oss-120b alone,C09,487980,487980,right
+2. gpt-oss-120b alone,C10,558980,558980,right
+2. gpt-oss-120b alone,C11,446690,446690,right
+2. gpt-oss-120b alone,C12,1666490,1666490,right
+2. gpt-oss-120b alone,C13,107740,107740,right
+2. gpt-oss-120b alone,C14,0,0,right
+2. gpt-oss-120b alone,C15,168680,168680,right
+2. gpt-oss-120b alone,C16,376740,376740,right
+2. gpt-oss-120b alone,C17,258180,258180,right
+2. gpt-oss-120b alone,C18,62480,62480,right
+2. gpt-oss-120b alone,C19,1990,1990,right
+2. gpt-oss-120b alone,C20,1106090,1106090,right
+3. day model alone,C01,792800,792800,right
+3. day model alone,C02,590320,590320,right
+3. day model alone,C03,936350,936350,right
+3. day model alone,C04,2826250,2826250,right
+3. day model alone,C05,38480,38480,right
+3. day model alone,C06,0,0,right
+3. day model alone,C07,13970,13970,right
+3. day model alone,C08,605580,605580,right
+3. day model alone,C09,487980,487980,right
+3. day model alone,C10,558980,558980,right
+3. day model alone,C11,446690,446690,right
+3. day model alone,C12,1666490,1666490,right
+3. day model alone,C13,107740,107740,right
+3. day model alone,C14,0,0,right
+3. day model alone,C15,168680,168680,right
+3. day model alone,C16,376740,376740,right
+3. day model alone,C17,258180,258180,right
+3. day model alone,C18,25290,62480,wrong
+3. day model alone,C19,0,1990,wrong
+3. day model alone,C20,1106090,1106090,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C01,792800,792800,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C02,590320,590320,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C03,936350,936350,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C04,2826250,2826250,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C05,38480,38480,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C06,0,0,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C07,13970,13970,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C08,605580,605580,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C09,487980,487980,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C10,558980,558980,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C11,446690,446690,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C12,1666490,1666490,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C13,107740,107740,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C14,0,0,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C15,168680,168680,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C16,376740,376740,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C17,,258180,no_answer
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C18,62480,62480,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C19,1990,1990,right
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",C20,1106090,1106090,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C01,792800,792800,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C02,590320,590320,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C03,936350,936350,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C04,2826250,2826250,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C05,38480,38480,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C06,0,0,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C07,13970,13970,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C08,605580,605580,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C09,487980,487980,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C10,558980,558980,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C11,446690,446690,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C12,1666490,1666490,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C13,107740,107740,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C14,0,0,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C15,168680,168680,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C16,376740,376740,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C17,258180,258180,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C18,62480,62480,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C19,1990,1990,right
+"5. day quorum 2 of 3 (120b, 20b, day model)",C20,1106090,1106090,right
+6. TD2 routing rule (first model per family),C01,792800,792800,right
+6. TD2 routing rule (first model per family),C02,590320,590320,right
+6. TD2 routing rule (first model per family),C03,936350,936350,right
+6. TD2 routing rule (first model per family),C04,2826250,2826250,right
+6. TD2 routing rule (first model per family),C05,38480,38480,right
+6. TD2 routing rule (first model per family),C06,0,0,right
+6. TD2 routing rule (first model per family),C07,13970,13970,right
+6. TD2 routing rule (first model per family),C08,605580,605580,right
+6. TD2 routing rule (first model per family),C09,487980,487980,right
+6. TD2 routing rule (first model per family),C10,558980,558980,right
+6. TD2 routing rule (first model per family),C11,446690,446690,right
+6. TD2 routing rule (first model per family),C12,1666490,1666490,right
+6. TD2 routing rule (first model per family),C13,107740,107740,right
+6. TD2 routing rule (first model per family),C14,0,0,right
+6. TD2 routing rule (first model per family),C15,168680,168680,right
+6. TD2 routing rule (first model per family),C16,376740,376740,right
+6. TD2 routing rule (first model per family),C17,258180,258180,right
+6. TD2 routing rule (first model per family),C18,62480,62480,right
+6. TD2 routing rule (first model per family),C19,1990,1990,right
+6. TD2 routing rule (first model per family),C20,1106090,1106090,right
+opt. quorum 3 of 5 (five TD1 models),C01,792800,792800,right
+opt. quorum 3 of 5 (five TD1 models),C02,590320,590320,right
+opt. quorum 3 of 5 (five TD1 models),C03,936350,936350,right
+opt. quorum 3 of 5 (five TD1 models),C04,2826250,2826250,right
+opt. quorum 3 of 5 (five TD1 models),C05,38480,38480,right
+opt. quorum 3 of 5 (five TD1 models),C06,0,0,right
+opt. quorum 3 of 5 (five TD1 models),C07,13970,13970,right
+opt. quorum 3 of 5 (five TD1 models),C08,605580,605580,right
+opt. quorum 3 of 5 (five TD1 models),C09,487980,487980,right
+opt. quorum 3 of 5 (five TD1 models),C10,558980,558980,right
+opt. quorum 3 of 5 (five TD1 models),C11,446690,446690,right
+opt. quorum 3 of 5 (five TD1 models),C12,1666490,1666490,right
+opt. quorum 3 of 5 (five TD1 models),C13,107740,107740,right
+opt. quorum 3 of 5 (five TD1 models),C14,0,0,right
+opt. quorum 3 of 5 (five TD1 models),C15,168680,168680,right
+opt. quorum 3 of 5 (five TD1 models),C16,376740,376740,right
+opt. quorum 3 of 5 (five TD1 models),C17,,258180,no_answer
+opt. quorum 3 of 5 (five TD1 models),C18,62480,62480,right
+opt. quorum 3 of 5 (five TD1 models),C19,1990,1990,right
+opt. quorum 3 of 5 (five TD1 models),C20,1106090,1106090,right

@@ -1,0 +1,8 @@
+configuration,right,wrong,no_answer,total
+1. gpt-oss-20b alone,19,1,0,20
+2. gpt-oss-120b alone,20,0,0,20
+3. day model alone,18,2,0,20
+"4. TD2 quorum 2 of 3 (120b, north, qwen)",19,0,1,20
+"5. day quorum 2 of 3 (120b, 20b, day model)",20,0,0,20
+6. TD2 routing rule (first model per family),20,0,0,20
+opt. quorum 3 of 5 (five TD1 models),19,0,1,20

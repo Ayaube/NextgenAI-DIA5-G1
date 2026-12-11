@@ -1,11 +1,15 @@
 # TD 3 - Step 2 (Pair B): the outcomes and the decision
 
-Pair B: *names*.
-
-The right answers, the wrong answers and the questions with no answer of each configuration, with the day model added to the trace table; then the decision for the named use case and the three slides.
+Pair B: Sharusan RASAKARAN, Hechmi CHEMLI
 
 | File | Content |
 |---|---|
-| `decision.md` | *to do*: use case, cost of an error and of an abstention with their origin, total cost per question of three configurations at least, recommended configuration and its check |
-| *the three slides* | *to do* |
-| `review-B.md` | cross-review of this pair's work (Pair A recomputes one decision) |
+| [decision.md](decision.md) | outcomes, use case (figure shown to a customer, E = 200 USD, A = 2 USD), total cost per question of the six configurations, recommended configuration and its check, modified case, limits |
+| [step2_outcomes.py](step2_outcomes.py) | right / wrong / no answer per configuration |
+| `review-B.md` | cross-review of this pair's work by Pair A (to do) |
+
+From the root of the repository:
+
+```powershell
+python td3/B-decision/step2_outcomes.py --day td3/traces-day-model.csv
+```

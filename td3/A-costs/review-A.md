@@ -1,6 +1,6 @@
 # Review of Pair A (configuration table), by Pair C
 
-Reviewers: Pair C (*names*). Date: 11/12/2026. Reviewed version: branch `Td-2-Auré-Maxence-Partie-A`, commit `21a7a50` ("Maj 2 Partie A").
+Reviewers: Pair C (Aurélien ROCHE, Jérémie LEROY-DUBIEF). Date: 11/12/2026. Reviewed version: branch `Td-2-Auré-Maxence-Partie-A`, commit `21a7a50` ("Maj 2 Partie A").
 
 ## What we recomputed
 
@@ -34,4 +34,14 @@ Reviewers: Pair C (*names*). Date: 11/12/2026. Reviewed version: branch `Td-2-Au
 
 ## What was fixed
 
-*To fill after Pair A's fixes: finding number, commit, what changed.*
+Fixes made in `td3/A-costs/configuration_costs.py`, then both tables regenerated with `python td3/A-costs/configuration_costs.py`. We checked the regenerated files against the previous ones: **no figure changed** (attempts, failures, tokens, costs, coverages and outcomes are identical); only the columns below changed.
+
+| # | Fixed | What changed |
+|---|---|---|
+| 1 | ✅ | `actual_spend_evidence` is now built per line from the calls it contains: Groq calls (empty `cost_native`, Groq Free plan with no payment method, `td1/guide-environnement-etudiant-en.md` lines 42-43), OpenRouter `:free` calls (`cost_native = 0` in `td1/traces-td1.csv`), replayed day-model lines (`cost_native = 0` in `td3/traces-day-model.csv`, not a consumption of the day), refused calls (HTTP 404, cost 0). |
+| 2 | ✅ | The CSV files keep only the columns of the assignment (Step 1); the old duplicated columns (`calls`, `tokens_prompt`, `api_known_subtotal_usd`, `real_spend_*`…) are no longer written. `td3/A-costs/README.md` updated accordingly. |
+| 3 | ✅ | `known_subtotal_usd_ex_tax` is `N/A` on the lines with no costed call (day model, Cohere, Dots), instead of 0. It stays 0 on the withdrawn gpt-oss-120b line of the modified table, where the 20 refused calls are costed at 0 with their HTTP status as proof. |
+| 4 | ✅ | Modified table: `limitations` now says "simulated withdrawal of gpt-oss-120b, HTTP 404 per td3/modified-case-en.md" and `actual_spend_evidence` lists the refused calls. |
+| 5 | not fixed | Pack version in `td3/README.md` (`2026-12-11-students-7` against `2026-12-10-students-6` in the assignment we received): to check on the files of the day before changing it. |
+
+Downstream checks after the fix: `python td3/C-analysis/analysis.py --selftest` passes, and `analysis.py` (both tables) and `slide3_figures.py` print the same figures as before.

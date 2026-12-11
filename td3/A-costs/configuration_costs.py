@@ -16,6 +16,33 @@ DOTS = "dots-studio/dots-3-note-preview:free"
 MODELS = (LARGE, SMALL, COHERE, QWEN, DOTS)
 TD3 = HERE.parent
 NA = "N/A"
+# Columns of the TD 3 assignment (Step 1), in this order; the working fields of costs() are not written.
+COLUMNS = ["configuration", "panel", "threshold", "nature", "questions_submitted", "attempts", "retries",
+           "access_failures", "known_usage_attempts", "costed_attempts", "coverage", "input_tokens", "output_tokens",
+           "api_equivalent_usd_ex_tax", "known_subtotal_usd_ex_tax", "api_equivalent_per_question_usd_ex_tax",
+           "actual_spend_usd_ex_tax", "actual_spend_evidence", "correct", "incorrect", "abstentions",
+           "price_date", "price_source", "rates_usd_per_million", "trace_file", "limitations"]
+
+
+def spend_evidence(rows):
+    """Proof of the real spend, per kind of call actually present on the line."""
+    proofs = []
+    groq = [r for r in rows if r["provider"] == "groq" and r.get("nature") != "withdrawal"]
+    if groq:
+        proofs.append(f"{len(groq)} Groq calls, cost_native empty: Groq Free plan with no payment method "
+                      "(td1/guide-environnement-etudiant-en.md lines 42-43; td2/C-routing/regle-routage.md)")
+    openrouter = [r for r in rows if r["provider"] == "openrouter" and r.get("nature") == "real"]
+    if openrouter:
+        proofs.append(f"{len(openrouter)} OpenRouter :free calls, cost_native = 0 in td1/traces-td1.csv "
+                      "(provider.max_price = 0)")
+    replay = [r for r in rows if r.get("nature") == "replay"]
+    if replay:
+        proofs.append(f"{len(replay)} replayed day-model lines, cost_native = 0 in td3/traces-day-model.csv: "
+                      "counters of the run that produced them, not a consumption of the day")
+    refused = [r for r in rows if r.get("nature") == "withdrawal"]
+    if refused:
+        proofs.append(f"{len(refused)} calls refused before any answer, HTTP 404 (td3/modified-case-en.md): cost 0")
+    return "; ".join(proofs)
 
 
 def read_csv(path):
@@ -101,13 +128,16 @@ def summarize(name, panels, cells, reference, prices, withdrawn=False, fallbacks
                   nature="replay" if replay == len(rows) else "real + replay" if replay else "real",
                   costed_attempts=priced, coverage=f"{priced}/{measured}" if measured else NA,
                   input_tokens=result["tokens_prompt_known_subtotal"], output_tokens=result["tokens_completion_known_subtotal"],
-                  known_subtotal_usd_ex_tax=result["api_known_subtotal_usd"] if priced else 0,
+                  # N/A, never 0, when no call of the line can be costed (refused calls cost 0 and count as costed)
+                  known_subtotal_usd_ex_tax=result["api_known_subtotal_usd"],
                   actual_spend_usd_ex_tax=result["real_spend_usd_ex_tax"],
-                  actual_spend_evidence="cost_native; Groq Free 2026-10-21: td2/C-routing/regle-routage.md",
+                  actual_spend_evidence=spend_evidence(rows),
                   price_date=" | ".join(p["price_date"] for p in tariffs),
                   rates_usd_per_million=" | ".join(p["input_usd_per_million"]+"/"+p["output_usd_per_million"] for p in tariffs),
                   trace_file=" | ".join(path for present,path in [(replay<len(rows),"td1/traces-td1.csv"),(replay>0,"td3/traces-day-model.csv")] if present),
-                  limitations="20 questions; " + ("simulated withdrawal; " if withdrawn else "") +
+                  limitations="20 questions; " + ("simulated withdrawal of gpt-oss-120b, HTTP 404 per "
+                                                  "td3/modified-case-en.md; " if withdrawn and any(
+                                                      r.get("nature") == "withdrawal" for r in rows) else "") +
                               ("unpriced model" if priced < measured else "dated prices"))
     result["price_source"] = " | ".join(p["price_source"] for p in tariffs)
     total = result["api_equivalent_usd_ex_tax"]
@@ -144,7 +174,7 @@ def main():
         order = [SMALL, LARGE, day_model, "quorum_2of3", "quorum_day", "routing_dashboard", COHERE, QWEN, DOTS, "quorum_3of5"]
         table.sort(key=lambda row: order.index(row["configuration"]))
         with path.open("w", encoding="utf-8", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=table[0])
+            writer = csv.DictWriter(stream, fieldnames=COLUMNS, extrasaction="ignore")
             writer.writeheader()
             writer.writerows(table)
 

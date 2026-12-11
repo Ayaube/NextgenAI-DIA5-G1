@@ -1,5 +1,7 @@
 # Slide 3 - each figure and its evidence
 
+Pair C: Aurélien ROCHE, Jérémie LEROY-DUBIEF.
+
 Slide 3 of `td3/TD3 – Trustworthy Generative AI _ Presentation template.pptx` (English) and of `td3/TD3 – IA générative de confiance _ Présentation (FR).pptx` (same figures). One line per figure. All commands run from the root of the repository, with no network call.
 
 **One command prints every figure of the slide, recomputed independently from the raw traces, references and prices** (it does not read the tables of Pairs A and B):

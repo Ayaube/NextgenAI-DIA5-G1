@@ -1,6 +1,6 @@
 # TD 3 - Step 3 (Pair C): the analysis
 
-Pair C: *names*.
+Pair C: Aurélien ROCHE, Jérémie LEROY-DUBIEF.
 
 The tipping point, the uncertainty and the limits. Pair C writes its formulas first, then puts in the figures of Pairs A and B.
 

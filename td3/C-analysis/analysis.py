@@ -90,8 +90,11 @@ def load_table(path: Path) -> dict:
         per_q = number(row.get("api_equivalent_per_question_usd_ex_tax"))
         if per_q is None and number(row.get("api_equivalent_usd_ex_tax")) is not None:
             per_q = number(row["api_equivalent_usd_ex_tax"]) / n   # divided by the questions asked
+        known = number(row.get("known_subtotal_usd_ex_tax"))
         table[row["configuration"]] = {"name": row["configuration"], "n": n, "correct": ok,
-                                       "wrong": wrong, "no_answer": no_answer, "calls": per_q}
+                                       "wrong": wrong, "no_answer": no_answer, "calls": per_q,
+                                       # known subtotal per question: a lower bound when the total is N/A
+                                       "known": None if known is None else known / n}
     return table
 
 
@@ -117,7 +120,9 @@ def pct(value):
 
 def report(table: dict, params: dict) -> None:
     e, a = float(params["error_cost_usd"]), float(params["abstention_cost_usd"])
-    names = list(dict.fromkeys([params["config_x"], params["config_y"]] + [c for c in params.get("other_configs", []) if c]))
+    names = list(dict.fromkeys([params["config_x"], params["config_y"]]
+                               + [params.get(k) for k in ("decision_config", "rate_single", "rate_quorum") if params.get(k)]
+                               + [c for c in params.get("other_configs", []) if c]))
     unknown = [c for c in names if c not in table]
     if unknown:
         raise SystemExit(f"configurations not in the table: {unknown}; available: {list(table)}")
@@ -135,8 +140,12 @@ def report(table: dict, params: dict) -> None:
         c = table[name]
         t = total_cost(c["calls"], c["wrong"], c["no_answer"], n, e, a)
         totals[name] = t
-        print(f"| {name} | {usd(c['calls'])} | {c['wrong']} of {n} | {c['no_answer']} of {n} | "
-              f"{usd(t['errors'])} | {usd(t['abstentions'])} | {usd(t['total'])} |")
+        calls_text, total_text = usd(c["calls"]), usd(t["total"])
+        if c["calls"] is None and c["known"] is not None:
+            calls_text = f"N/A (known subtotal {usd(c['known'])})"
+            total_text = f"N/A, at least {usd(c['known'] + t['errors'] + t['abstentions'])}"
+        print(f"| {name} | {calls_text} | {c['wrong']} of {n} | {c['no_answer']} of {n} | "
+              f"{usd(t['errors'])} | {usd(t['abstentions'])} | {total_text} |")
     print()
 
     print(f"## Tipping point: X = {x['name']}, Y = {y['name']}")
@@ -176,6 +185,24 @@ def report(table: dict, params: dict) -> None:
         else:
             print(f"Y stays cheaper as long as its calls cost less than {usd(d_star)} more than X per question.\n")
 
+    single, quorum = params.get("rate_single"), params.get("rate_quorum")
+    if single and quorum:
+        s, q = table[single], table[quorum]
+        q_calls, lower = (q["calls"], False) if q["calls"] is not None else (q["known"], True)
+        if s["calls"] is not None and q_calls is not None:
+            p_star = (q_calls + q["wrong"] / n * e + q["no_answer"] / n * a
+                      - s["calls"] - s["no_answer"] / n * a) / e
+            print(f"## Second tipping point: error rate of {single} against {quorum}")
+            print(f"Equation: calls_S + p x E + no_answer_S/n x A = calls_Q + wrong_Q/n x E + no_answer_Q/n x A")
+            print(f"  {s['calls']:.10f} + p x {e} + {s['no_answer']}/{n} x {a} = "
+                  f"{q_calls:.10f} + {q['wrong']}/{n} x {e} + {q['no_answer']}/{n} x {a}")
+            print(f"  p* = {p_star:.3e} = {100 * p_star:.5f} % (one wrong answer every {1 / p_star:,.0f} questions)"
+                  if p_star > 0 else f"  p* = {p_star:.3e}: {quorum} is cheaper even if {single} never errs")
+            if lower:
+                print(f"The calls of {quorum} use its known subtotal ({usd(q_calls, 10)}), a lower bound of their cost "
+                      "(cost N/A): p* is therefore a lower bound too.")
+            print(f"If the true error rate of {single} is above p*, {quorum} is cheaper; below, {single} is cheaper.\n")
+
     print("## Uncertainty (Wilson 95 %, n = 20)")
     print("| Configuration | Wrong | Observed rate | 95 % interval |")
     print("|---|---:|---:|---|")
@@ -185,21 +212,24 @@ def report(table: dict, params: dict) -> None:
         print(f"| {name} | {c['wrong']} of {n} | {pct(c['wrong'] / n)} | {pct(lo)} to {pct(hi)} |")
     print()
 
-    decision = table[params.get("decision_config") or x["name"]]
-    other = y if decision["name"] == x["name"] else x
-    lo, hi = wilson(decision["wrong"], n)
-    print(f"## Decision re-read at the upper bound: {decision['name']}")
-    print(f"Upper bound of its wrong-answer rate: {pct(hi)} (observed {decision['wrong']} of {n}).")
-    errors_up = hi * e
-    total_up = None if decision["calls"] is None else decision["calls"] + errors_up + decision["no_answer"] / n * a
-    other_total = totals[other["name"]]["total"]
-    print(f"Errors part at the upper bound: {pct(hi)} x {e} = {usd(errors_up)} per question "
-          f"(observed: {usd(totals[decision['name']]['errors'])}).")
-    print(f"Total per question at the upper bound: {usd(total_up)} ; {other['name']} as measured: {usd(other_total)} "
-          "(kept at its observed rate; its own interval is in the table above).")
-    if total_up is not None and other_total is not None:
-        verdict = "holds" if total_up <= other_total else "does NOT hold"
-        print(f"At the upper bound, the recommendation of {decision['name']} {verdict}.")
+    decision = params.get("decision_config") or x["name"]
+    print(f"## Decision re-read at the upper bound (recommended: {decision})")
+    print("Each configuration is read at the upper bound of its own wrong-answer rate.")
+    print("| Configuration | Wrong observed | Upper bound | Errors part at the upper bound | Total per question at the upper bound |")
+    print("|---|---:|---:|---:|---:|")
+    for name in names:
+        c = table[name]
+        hi = wilson(c["wrong"], n)[1]
+        errors_up = hi * e
+        rest = errors_up + c["no_answer"] / n * a
+        if c["calls"] is not None:
+            total = usd(c["calls"] + rest)
+        elif c["known"] is not None:
+            total = f"N/A, at least {usd(c['known'] + rest)}"
+        else:
+            total = NA
+        print(f"| {name} | {c['wrong']} of {n} | {pct(hi)} | {pct(hi)} x {e} = {usd(errors_up)} | {total} |")
+    print()
 
 
 # --------------------------------------------------------------------------

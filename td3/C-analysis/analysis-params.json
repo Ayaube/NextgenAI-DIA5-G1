@@ -1,12 +1,14 @@
 {
-  "use_case": null,
-  "use_case_note": "Named with Pair B, e.g. 'figure shown to the customer'.",
-  "error_cost_usd": null,
-  "error_cost_origin": "Where the figure comes from (business assumption, written in td3/decision.md).",
-  "abstention_cost_usd": null,
-  "abstention_cost_origin": "Where the figure comes from (e.g. minutes of a person answering by hand x hourly cost).",
-  "config_x": null,
-  "config_y": null,
-  "decision_config": null,
-  "other_configs": []
+  "use_case": "revenue figure shown to a customer",
+  "use_case_note": "Named by Pair B in td3/B-decision/decision.md, section 3.",
+  "error_cost_usd": 200,
+  "error_cost_origin": "Course example value of Lecture 3 (a wrong figure seen by a customer: correction, apology, loss of trust), taken by Pair B in td3/B-decision/decision.md, section 3. Not a measured cost.",
+  "abstention_cost_usd": 2,
+  "abstention_cost_origin": "Course example value of Lecture 3 (the figure is not shown and a person computes it), taken by Pair B in td3/B-decision/decision.md, section 3. Not a measured cost.",
+  "config_x": "openai/gpt-oss-20b",
+  "config_y": "routing_dashboard",
+  "rate_single": "routing_dashboard",
+  "rate_quorum": "quorum_day",
+  "decision_config": "quorum_day",
+  "other_configs": ["openai/gpt-oss-120b", "inclusionai/ling-3.0-flash-sante:free", "quorum_2of3"]
 }

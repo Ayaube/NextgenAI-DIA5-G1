@@ -22,7 +22,7 @@ The repository uses one folder per pair. This table maps the files required by t
 
 ```powershell
 # Configuration table (Pair A)
-# to complete: the exact command that rebuilds the table
+python td3/A-costs/configuration_costs.py
 
 # Analysis: tipping point, Wilson interval, decision re-read at the upper bound (Pair C)
 python td3/C-analysis/analysis.py
@@ -31,9 +31,11 @@ python td3/C-analysis/analysis.py --selftest
 
 ## Calculation of one call, done by hand
 
-*To complete by Pair A*: the question, the model, the input and output tokens of the trace line (file and question), the two prices of the day with their date and source, the result.
+Pour C01 (chiffre d’affaires HT des commandes du 1er mars inclus au 1er juin exclu), la trace Groq de GPT-OSS 120B du 21 octobre à 13:45:15 UTC indique 638 tokens d’entrée et 101 de sortie. Les 19 tokens de raisonnement sont inclus dans la sortie. Le barème Groq Developer du 5 octobre 2026 donne 0,15 USD HT par million de tokens en entrée et 0,60 en sortie. [Trace C01](../td1/trace_A.csv) · [Barème daté du kit](../td1/methode-cout-en.md)
 
 ```
 cost = (input tokens x input price + output tokens x output price) / 1,000,000
-     = ( … x … + … x … ) / 1,000,000 = … USD
+     = (638 x 0.15 + 101 x 0.60) / 1,000,000 = 0.00015630 USD HT
 ```
+
+Le compte Groq Free utilisé pour cet appel donne une dépense réelle de 0 USD. Le fichier des prix du 11 décembre et les traces du modèle du jour manquent au dépôt. Le tableau utilise donc le barème historique pour huit configurations. [Méthode et résultats du binôme A](A-costs/README.md)

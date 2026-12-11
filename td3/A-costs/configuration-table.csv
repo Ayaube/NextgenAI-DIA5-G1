@@ -1,0 +1,9 @@
+configuration,questions_submitted,calls,retries,correct,abstentions,incorrect,tokens_prompt,tokens_prompt_known_subtotal,tokens_completion,tokens_completion_known_subtotal,api_equivalent_usd_ex_tax,api_known_calls,api_known_subtotal_usd,real_spend_usd_ex_tax,real_spend_known_calls,price_source,api_equivalent_per_question_usd_ex_tax
+openai/gpt-oss-120b,20,20,0,20,0,0,12814,12814,5235,5235,0.00506310,20,0.00506310,0,20,"td1/methode-cout-en.md (Groq 2026-10-05, OpenRouter 2026-10-14)",0.000253155
+openai/gpt-oss-20b,20,20,0,19,0,1,12814,12814,5590,5590,0.002638050,20,0.002638050,0,20,"td1/methode-cout-en.md (Groq 2026-10-05, OpenRouter 2026-10-14)",0.0001319025
+cohere/north-mini-code:free,20,20,0,14,1,5,11194,11194,2801,2801,N/A,0,N/A,0,20,"td1/methode-cout-en.md (Groq 2026-10-05, OpenRouter 2026-10-14)",N/A
+qwen/qwen3.8-27b,20,25,5,15,2,3,N/A,11332,N/A,2376,N/A,18,0.0185696,0,25,"td1/methode-cout-en.md (Groq 2026-10-05, OpenRouter 2026-10-14)",N/A
+dots-studio/dots-3-note-preview:free,20,20,0,14,1,5,11858,11858,3623,3623,N/A,0,N/A,0,20,"td1/methode-cout-en.md (Groq 2026-10-05, OpenRouter 2026-10-14)",N/A
+quorum_2of3,20,65,5,19,1,0,N/A,35340,N/A,10412,N/A,38,0.02363270,0,65,"td1/methode-cout-en.md (Groq 2026-10-05, OpenRouter 2026-10-14)",N/A
+quorum_3of5,20,105,5,19,1,0,N/A,60012,N/A,19625,N/A,58,0.026270750,0,105,"td1/methode-cout-en.md (Groq 2026-10-05, OpenRouter 2026-10-14)",N/A
+routing_dashboard,20,20,0,20,0,0,12814,12814,5247,5247,0.004221300,20,0.004221300,0,20,"td1/methode-cout-en.md (Groq 2026-10-05, OpenRouter 2026-10-14)",0.000211065

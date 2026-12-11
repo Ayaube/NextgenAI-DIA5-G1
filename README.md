@@ -8,7 +8,7 @@ Membres : Ayoub LAMCHICHI, Maxence Tessier, Jérémie LEROY-DUBIEF, RASAKARAN Sh
 
 - [td1](td1/README.md) : le kit, la base boutique, nos vingt requêtes de référence et les traces des cinq modèles.
 - [td2](td2/README.md) : le vote k sur n, le faux consensus et la règle de routage, une partie par binôme.
-- [td3](td3/README.md) : à venir.
+- [TD 3](td3/README.md) — comparaison des configurations, avec le [tableau des coûts et résultats du binôme A](td3/A-costs/configuration-table.csv).
 - [reports](reports) : un rapport par séance, [td1](reports/td1.md), [td2](reports/td2.md) et [td3](reports/td3.md).
 
 Aucun script du TD 2 n'appelle un fournisseur. Tout est rejoué à partir des traces enregistrées au TD 1.

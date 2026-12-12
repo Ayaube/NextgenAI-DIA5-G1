@@ -56,4 +56,12 @@ Common inputs: traces `td1/traces-td1.csv` (TD 1, real) and `td3/traces-day-mode
 
 ## Check of three links (Step 6)
 
-*To fill by a member of another pair: which three lines were followed, and whether the value shown was found.*
+Three links followed on 12/12/2026, from the root of the repository:
+
+| Figure on slide 3 | Value shown | Link followed | Value found | Result |
+|---|---|---|---|---|
+| GPT-OSS 120B, API equivalent | $0.0003972735 | `td3/A-costs/configuration-table.csv`, line 3, column `api_equivalent_per_question_usd_ex_tax` | 0.0003972735 | found |
+| Tipping point E\* | $0.0023 per error | `td3/C-analysis/analysis.md`, line 47 | "E* = 20 x (0.0003250325 - 0.000209539) = 0.0023 USD per error" | found |
+| Day quorum, right answers | 20/20 | `td3/B-decision/outcomes.csv`, line 6 | "5. day quorum 2 of 3 (120b, 20b, day model)", right 20, wrong 0, no answer 0 | found |
+
+**Checked by (member of Pair A or Pair B):** *to sign: name, pair, date.* The assignment requires that a member of another pair than Pair C follows these links before the commit.

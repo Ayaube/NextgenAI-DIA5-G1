@@ -1,6 +1,6 @@
 # Review du groupe B (décision), par le groupe A
 
-- **Relecteurs :** groupe A.
+- **Relecteurs :** groupe A (Aurélien GUILLOUT--LACOMBLEZ, Maxence TESSIER).
 - **Date :** 11/12/2026.
 - **Version examinée :** branche `main`, commit `7ae2ebe46d016d5fa2d8623c02e1726af90fffe5`.
 - **Périmètre :** `td3/B-decision/decision.md`, `slides.md`, `step2_outcomes.py`, `outcomes.csv`, `outcomes-detail.csv` et `slide3-sources-pairB.md`.
@@ -66,6 +66,13 @@ La **review C** confirme les seuils et demande de clarifier l'écart de taux d'e
 
 ## Ce qui a été corrigé
 
-Aucune correction des livrables B n'est attestée dans cette review. Les points ci-dessus restent à traiter ; compléter cette section avec le numéro du constat, le commit et la modification une fois les corrections réalisées.
+| Nº | État | Correction |
+|---|---|---|
+| 1 | Corrigé | `decision.md`, section 6 : « drops from 0.0006068125 to 0.000209539 USD per question » (commit `e031466`). |
+| 2 | Corrigé | Slide 3 : « +$0.30/q in abstention cost » (commit `5d46d5f`). La variation nette exacte, +0,2996027265 USD par question, est donnée et expliquée dans `td3/modified-case.md`, section 3 (commit `e031466`). |
+| 3 | Partiellement traité | La slide 3 et `td3/C-analysis/analysis.md` (sections 1.2 et 2) argumentent le choix par un chiffre : le quorum est rentable s'il évite une erreur de plus sur ~710 000 questions, et 0 erreur sur 20 ne prouve pas un taux aussi bas. `analysis.md` dit explicitement que l'intervalle ne sépare pas le quorum du routage. L'option « routage + contrôle indépendant » n'est ni mesurée ni chiffrée : elle reste ouverte. |
+| 4 | Corrigé | `decision.md`, section 5 : un paragraphe distingue le contrôle technique (exécution en lecture seule, montant bien formé) de la validation sémantique, cite DEMO-SQL-C11 et présente l'échantillon humain comme un audit par sondage. |
+| 5 | Corrigé | `decision.md`, section 5 : « The day model is the only other family in this panel; the independence of its errors is not demonstrated. » |
+| 6 | Corrigé | `td3/C-analysis/slide3-sources.md` existe, avec le chemin exact `td3/B-decision/decision.md`, et `slide3_figures.py` recalcule chaque chiffre de la slide 3 (commit `e031466`). Le fichier a été renommé `review-B.md` pour correspondre à `td3/README.md`. |
 
 **Avis du groupe A :** les résultats et les calculs principaux sont cohérents. La décision est exploitable sous réserve de corriger l'arrondi du cas modifié, de compléter les liens de preuve et de mieux distinguer précaution, contrôle technique et avantage économique démontré.

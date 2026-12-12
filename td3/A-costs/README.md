@@ -1,5 +1,7 @@
 # TD 3 — Combien coûte chaque configuration sur les 20 questions ?
 
+Binôme A : Aurélien GUILLOUT--LACOMBLEZ, Maxence TESSIER.
+
 Le binôme A reconstitue dix configurations à partir des appels du TD 1 et du replay fourni en séance. Le routage pour un tableau de bord interne répond correctement aux vingt questions pour un équivalent API de **0,00650065 USD HT**. GPT-OSS 120B seul obtient le même résultat pour **0,00794547 USD HT**. Ces estimations utilisent les prix du fichier distribué le 11 décembre. [Tableau complet](configuration-table.csv)
 
 ## Reproduire le tableau

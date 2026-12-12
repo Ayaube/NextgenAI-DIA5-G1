@@ -66,7 +66,9 @@ Hand check (one call): gpt-oss-120b on C01, 638 input and 101 output tokens, (63
 
 **Check:** before a figure is shown, the agreed SQL is re-executed in the read-only sandbox (`td1/sandbox_sqlite.py`, refuses any non-read query), the result must be an integer number of cents, and the two agreeing values must be equal to the cent. No agreement means abstention and a person computes the figure. Every week, a random sample of real questions is checked against a query written by a person, since no reference value exists in production.
 
-**Limit of the panel:** gpt-oss-120b and gpt-oss-20b are the same family and may share errors. The day model is the only independent family in this panel.
+This check is technical: it verifies that the SQL runs read-only and returns a well-formed amount. It does not validate the business meaning: two models sharing the same wrong filter would pass it, as in DEMO-SQL-C11 (slide 2). Only an independent reference detects such an error; the weekly human sample is an audit by sampling, not a validation of every figure before it is shown.
+
+**Limit of the panel:** gpt-oss-120b and gpt-oss-20b are the same family and may share errors. The day model is the only other family in this panel; the independence of its errors is not demonstrated.
 
 ## 6. Modified case (gpt-oss-120b withdrawn, HTTP 404) - Pair B columns
 

@@ -14,7 +14,7 @@ The repository uses one folder per pair. This table maps the files required by t
 | the configuration table and the file that computes it | [A-costs/](A-costs/) | A |
 | `td3/decision.md` and the three slides | [B-decision/](B-decision/) | B |
 | `td3/analysis.md` | [C-analysis/analysis.md](C-analysis/analysis.md) | C |
-| `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` | `A-costs/review-A.md`, `B-decision/review-B.md`, `C-analysis/review-C.md` | reviewing pair |
+| `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` | [A-costs/review-A.md](A-costs/review-A.md) (C reviews A), [B-decision/review-B.md](B-decision/review-B.md) (A reviews B), [C-analysis/review-C.md](C-analysis/review-C.md) (B reviews C) | reviewing pair |
 | `td3/modified-case.md` and its table (Step 5) | [Analyse du retrait](modified-case.md) et [tableau recalculé](modified-case-table.csv) | A, B |
 | `td3/slide3-sources.md` (Step 6) | [C-analysis/slide3-sources.md](C-analysis/slide3-sources.md), figures recomputed by [C-analysis/slide3_figures.py](C-analysis/slide3_figures.py) | C |
 

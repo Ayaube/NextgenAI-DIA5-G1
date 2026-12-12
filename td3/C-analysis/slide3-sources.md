@@ -64,4 +64,4 @@ Three links followed on 12/12/2026, from the root of the repository:
 | Tipping point E\* | $0.0023 per error | `td3/C-analysis/analysis.md`, line 47 | "E* = 20 x (0.0003250325 - 0.000209539) = 0.0023 USD per error" | found |
 | Day quorum, right answers | 20/20 | `td3/B-decision/outcomes.csv`, line 6 | "5. day quorum 2 of 3 (120b, 20b, day model)", right 20, wrong 0, no answer 0 | found |
 
-**Checked by (member of Pair A or Pair B):** *to sign: name, pair, date.* The assignment requires that a member of another pair than Pair C follows these links before the commit.
+**Checked by:** Sharusan RASAKARAN (Pair B), 12/12/2026. She followed the three links above and found the value shown on slide 3 each time.

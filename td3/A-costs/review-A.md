@@ -42,6 +42,6 @@ Fixes made in `td3/A-costs/configuration_costs.py`, then both tables regenerated
 | 2 | ✅ | The CSV files keep only the columns of the assignment (Step 1); the old duplicated columns (`calls`, `tokens_prompt`, `api_known_subtotal_usd`, `real_spend_*`…) are no longer written. `td3/A-costs/README.md` updated accordingly. |
 | 3 | ✅ | `known_subtotal_usd_ex_tax` is `N/A` on the lines with no costed call (day model, Cohere, Dots), instead of 0. It stays 0 on the withdrawn gpt-oss-120b line of the modified table, where the 20 refused calls are costed at 0 with their HTTP status as proof. |
 | 4 | ✅ | Modified table: `limitations` now says "simulated withdrawal of gpt-oss-120b, HTTP 404 per td3/modified-case-en.md" and `actual_spend_evidence` lists the refused calls. |
-| 5 | not fixed | Pack version in `td3/README.md` (`2026-12-11-students-7` against `2026-12-10-students-6` in the assignment we received): to check on the files of the day before changing it. |
+| 5 | ✅ | Checked on the course site: the TD 3 assignment page now shows `2026-12-11-students-8`, published on 11/12/2026 after Pair A had read `students-7`. The site is updated in place, so `td3/README.md` and `reports/td3.md` now list the three versions in order (students-6 before the session, students-7 read by Pair A during it, students-8 published later that day) instead of a single version. |
 
 Downstream checks after the fix: `python td3/C-analysis/analysis.py --selftest` passes, and `analysis.py` (both tables) and `slide3_figures.py` print the same figures as before.

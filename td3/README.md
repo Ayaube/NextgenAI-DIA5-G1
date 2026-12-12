@@ -1,6 +1,6 @@
 # TD 3 - Quantifying and deciding
 
-Session of 11/12/2026, pack `2026-12-11-students-7`. The TD 3 puts a cost on each configuration and chooses the one that a named use case justifies, from the TD 1 and TD 2 traces, the prices of the day and the traces of the day model. No new network call.
+Session of 11/12/2026. Pack versions read (the course site is updated in place): `2026-12-10-students-6` before the session; `2026-12-11-students-7` when Pair A read it during the session; `2026-12-11-students-8`, published later on 11/12/2026, which is the version now shown on the TD 3 assignment page. The TD 3 puts a cost on each configuration and chooses the one that a named use case justifies, from the TD 1 and TD 2 traces, the prices of the day and the traces of the day model. No new network call.
 
 The session report is in [reports/td3.md](../reports/td3.md).
 

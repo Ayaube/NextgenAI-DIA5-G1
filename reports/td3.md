@@ -1,6 +1,6 @@
 # TD 3 : quantifier et décider
 
-Sous-groupe DIA5-G1, séance du 11 décembre 2026.
+Sous-groupe DIA5-G1, séance du 11 décembre 2026. Versions du pack lues (le site du cours est mis à jour en place) : 2026-12-10-students-6 avant la séance ; 2026-12-11-students-7, lue par le binôme A pendant la séance ; 2026-12-11-students-8, publiée plus tard le 11 décembre 2026, qui est la version affichée aujourd'hui sur la page de l'énoncé du TD 3.
 
 Ce rapport repose sur les traces réelles du TD 1 ([td1/traces-td1.csv](../td1/traces-td1.csv)), notre référence ([td1/reference-td1.csv](../td1/reference-td1.csv)) et les données du jour reçues à 13:30 : les prix ([td3/day-prices.csv](../td3/day-prices.csv)), les traces d'un sixième modèle ([td3/traces-day-model.csv](../td3/traces-day-model.csv)) et le cas modifié ([td3/modified-case-en.md](../td3/modified-case-en.md)). **Aucun nouvel appel à un fournisseur n'a été fait.** Les lignes rejouées et les exemples historiques sont signalés là où ils apparaissent.
 
@@ -82,10 +82,7 @@ Les relectures ont trouvé des erreurs réelles, toutes corrigées avant le dern
 - **Une première version de `modified-case.md` incohérente avec la décision :** elle raisonnait sur un tableau de bord interne et affirmait que les paramètres métier étaient vides. Elle a été réécrite avec le cas d'usage, E et A retenus ([modified-case.md](../td3/modified-case.md)).
 - **Un arrondi faux dans `decision.md`** (« 0.0003 » au lieu de 0,000209539) et un chemin de preuve inexistant (`td3/decision.md`), corrigés ([review-B.md](../td3/B-decision/review-B.md)).
 - **Une recommandation d'abord peu argumentée sur la slide 3** (« economic robustness unproven ») : elle s'appuie maintenant sur le second point de bascule.
-- **Encore ouvert :**
-  - la signature, par un membre du binôme A ou B, de la vérification des trois liens de [slide3-sources.md](../td3/C-analysis/slide3-sources.md), dont les trois liens ont été suivis et retrouvés ;
-  - la version du pack écrite dans [td3/README.md](../td3/README.md), à confirmer (relecture A, constat 5) ;
-  - l'option « routage avec un contrôle indépendant », suggérée par la relecture du binôme B (constat 3), qui n'a été ni mesurée ni chiffrée.
+- **Vérification des liens de la slide 3 :** trois liens de [slide3-sources.md](../td3/C-analysis/slide3-sources.md) ont été suivis par Sharusan RASAKARAN (binôme B), qui a retrouvé les trois valeurs affichées.
 
 ## Causes : faits observés et hypothèses
 
@@ -123,7 +120,6 @@ Les scripts et les textes ont été préparés avec l'aide d'assistants d'IA (do
 
 ## Suite
 
-- Faire signer la vérification des trois liens de [slide3-sources.md](../td3/C-analysis/slide3-sources.md) par un membre du binôme A ou B.
 - Mesurer l'option « routage avec un contrôle indépendant », par exemple un recalcul indépendant de la référence, et chiffrer le coût d'une relecture humaine.
 - Remplacer le membre retiré du quorum par qwen3.8-27b (4 sur 4 sur F2 au TD 1) et mesurer ce nouveau panel.
 - Pour un usage réel, remplacer les 20 questions par un échantillon tiré du trafic et suivre le taux de désaccord du quorum, le taux d'abstention et un échantillon vérifié chaque semaine.
